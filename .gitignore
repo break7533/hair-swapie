@@ -1,0 +1,30 @@
+.DS_Store
+.claude/
+__pycache__/
+*.pyc
+
+# environments, downloads, build output
+/.venv/
+/build/
+/dist/
+/models/*
+app/node_modules/
+app/build/electron-zip/
+app/root.json
+
+# photos and anything made from them (never commit people's photos)
+/in*/
+/out/
+/work/
+/results/
+*.jpg
+*.jpeg
+*.heic
+
+# one-off experiments tied to private test photos
+scripts/analyze.py
+scripts/b_fill_test.py
+scripts/common.py
+scripts/crop.py
+scripts/swap_a.py
+scripts/swap_b.py

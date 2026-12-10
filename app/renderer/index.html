@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' hsimg: data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hair Swap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar"><span>Hair Swap</span></header>
+
+  <main class="columns">
+    <article class="col" data-slot="1">
+      <div class="col-head"><span class="badge">1</span><h2>Person 1</h2></div>
+      <label class="drop" tabindex="0">
+        <input type="file" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden>
+        <img class="thumb" alt="Person 1 photo" hidden>
+        <span class="drop-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <strong>Drop a photo</strong><small>or click to choose</small>
+        </span>
+        <span class="replace">Replace</span>
+      </label>
+      <section class="result">
+        <div class="result-label">with Person 2's hair</div>
+        <div class="frame">
+          <img class="result-img" alt="Person 1 with Person 2's hair" draggable="false" hidden>
+          <span class="tag" hidden>Original</span>
+          <span class="empty">Result appears here</span>
+          <span class="busy"><span class="spinner"></span><span class="busy-text">Working…</span></span>
+        </div>
+        <div class="actions">
+          <button data-act="save" disabled>Save…</button>
+          <button data-act="reveal" class="ghost" disabled>Show in Finder</button>
+        </div>
+      </section>
+    </article>
+
+    <div class="swap-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/></svg>
+    </div>
+
+    <article class="col" data-slot="2">
+      <div class="col-head"><span class="badge">2</span><h2>Person 2</h2></div>
+      <label class="drop" tabindex="0">
+        <input type="file" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden>
+        <img class="thumb" alt="Person 2 photo" hidden>
+        <span class="drop-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <strong>Drop a photo</strong><small>or click to choose</small>
+        </span>
+        <span class="replace">Replace</span>
+      </label>
+      <section class="result">
+        <div class="result-label">with Person 1's hair</div>
+        <div class="frame">
+          <img class="result-img" alt="Person 2 with Person 1's hair" draggable="false" hidden>
+          <span class="tag" hidden>Original</span>
+          <span class="empty">Result appears here</span>
+          <span class="busy"><span class="spinner"></span><span class="busy-text">Working…</span></span>
+        </div>
+        <div class="actions">
+          <button data-act="save" disabled>Save…</button>
+          <button data-act="reveal" class="ghost" disabled>Show in Finder</button>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="status" data-kind="starting">
+    <span class="dot"></span>
+    <span class="status-text">Starting engine…</span>
+    <span class="hint" hidden>Hold a result to compare with the original</span>
+    <ul class="notes"></ul>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
